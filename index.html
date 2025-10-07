@@ -3,7 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu Portfólio</title>
+    <title>Kleber Thiago Salviano Romanini - Portfólio</title>
+    <meta name="description" content="Especialista em Suporte Técnico e Redes | Front-end Dev em formação">
+    <meta name="keywords" content="Kleber Thiago, Suporte Técnico, Redes, Mikrotik, Front-end, Desenvolvedor">
+    <meta name="author" content="Kleber Thiago Salviano Romanini">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://seudominio.com/">
+    <meta property="og:title" content="Kleber Thiago Salviano Romanini - Portfólio">
+    <meta property="og:description" content="Especialista em Suporte Técnico e Redes | Front-end Dev em formação">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://seudominio.com/">
+    <meta property="twitter:title" content="Kleber Thiago Salviano Romanini - Portfólio">
+    <meta property="twitter:description" content="Especialista em Suporte Técnico e Redes | Front-end Dev em formação">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💼</text></svg>">
+    
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         body {
@@ -53,15 +72,64 @@
             background-color: #4b5563;
             border-color: #60a5fa;
         }
+        
+        .dark-input::placeholder {
+            color: #9ca3af;
+        }
+        
+        /* Loading animation */
+        .loading-spinner {
+            border: 3px solid #374151;
+            border-top: 3px solid #60a5fa;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #1f2937;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #4b5563;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6b7280;
+        }
+        
+        /* Print styles */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+        }
     </style>
 </head>
 <body class="bg-gray-900">
     <!-- CV Import Modal -->
-    <div id="cv-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+    <div id="cv-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden no-print">
         <div class="bg-gray-800 rounded-lg p-8 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto border border-gray-700">
             <div class="flex justify-between items-center mb-6">
                 <h2 class="text-2xl font-bold text-gray-100">Importar Currículo</h2>
-                <button id="close-modal" class="text-gray-400 hover:text-gray-200">
+                <button id="close-modal" class="text-gray-400 hover:text-gray-200 transition-colors">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                     </svg>
@@ -91,11 +159,11 @@
                 
                 <div id="paste-area" class="hidden">
                     <label for="cv-text" class="block text-sm font-medium text-gray-300 mb-2">Cole o texto do seu currículo:</label>
-                    <textarea id="cv-text" rows="10" class="dark-input w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Cole aqui o conteúdo do seu currículo..."></textarea>
+                    <textarea id="cv-text" rows="10" class="dark-input w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none" placeholder="Cole aqui o conteúdo do seu currículo..."></textarea>
                 </div>
 
                 <div id="processing" class="hidden text-center py-8">
-                    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-400 mx-auto mb-4"></div>
+                    <div class="loading-spinner mx-auto mb-4"></div>
                     <p class="text-gray-300">Processando seu currículo...</p>
                 </div>
 
@@ -108,10 +176,12 @@
     </div>
 
     <!-- Navigation -->
-    <nav class="fixed top-0 w-full bg-gray-900 shadow-lg z-40 border-b border-gray-700">
+    <nav class="fixed top-0 w-full bg-gray-900 shadow-lg z-40 border-b border-gray-700 no-print">
         <div class="max-w-6xl mx-auto px-4">
             <div class="flex justify-between items-center py-4">
-                <div class="text-2xl font-bold text-gray-100">Portfólio</div>
+                <div class="text-2xl font-bold text-gray-100">
+                    <span class="text-blue-400">K</span>leber <span class="text-blue-400">T</span>hiago
+                </div>
                 <div class="hidden md:flex space-x-8 items-center">
                     <a href="#home" class="text-gray-300 hover:text-blue-400 transition duration-300">Início</a>
                     <a href="#about" class="text-gray-300 hover:text-blue-400 transition duration-300">Sobre</a>
@@ -122,18 +192,18 @@
                         📄 Importar CV
                     </button>
                 </div>
-                <button id="mobile-menu-btn" class="md:hidden text-gray-300">
+                <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-blue-400 transition-colors">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                     </svg>
                 </button>
             </div>
             <div id="mobile-menu" class="hidden md:hidden pb-4">
-                <a href="#home" class="block py-2 text-gray-300 hover:text-blue-400">Início</a>
-                <a href="#about" class="block py-2 text-gray-300 hover:text-blue-400">Sobre</a>
-                <a href="#skills" class="block py-2 text-gray-300 hover:text-blue-400">Habilidades</a>
-                <a href="#projects" class="block py-2 text-gray-300 hover:text-blue-400">Projetos</a>
-                <a href="#contact" class="block py-2 text-gray-300 hover:text-blue-400">Contato</a>
+                <a href="#home" class="block py-2 text-gray-300 hover:text-blue-400 transition-colors">Início</a>
+                <a href="#about" class="block py-2 text-gray-300 hover:text-blue-400 transition-colors">Sobre</a>
+                <a href="#skills" class="block py-2 text-gray-300 hover:text-blue-400 transition-colors">Habilidades</a>
+                <a href="#projects" class="block py-2 text-gray-300 hover:text-blue-400 transition-colors">Projetos</a>
+                <a href="#contact" class="block py-2 text-gray-300 hover:text-blue-400 transition-colors">Contato</a>
                 <button id="import-cv-btn-mobile" class="w-full mt-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition duration-300 text-sm font-semibold">
                     📄 Importar CV
                 </button>
@@ -143,18 +213,18 @@
 
     <!-- Hero Section -->
     <section id="home" class="gradient-bg min-h-screen flex items-center justify-center text-white">
-        <div class="text-center px-4">
-            <div class="w-32 h-32 mx-auto mb-8 bg-white rounded-full flex items-center justify-center">
+        <div class="text-center px-4 max-w-4xl mx-auto">
+            <div class="w-32 h-32 mx-auto mb-8 bg-white rounded-full flex items-center justify-center shadow-2xl">
                 <svg class="w-16 h-16 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
                     <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
                 </svg>
             </div>
-            <h1 class="text-5xl md:text-6xl font-bold mb-4 fade-in">Kleber Thiago Salviano Romanini</h1>
-            <p class="text-xl md:text-2xl mb-8 fade-in">Especialista em Suporte Técnico e Redes | Front-end Dev em formação</p>
-            <p class="text-lg mb-8 max-w-2xl mx-auto fade-in">Profissional com mais de 7 anos de experiência em suporte técnico, redes e infraestrutura de TI, expandindo para desenvolvimento front-end</p>
+            <h1 class="text-4xl md:text-6xl font-bold mb-4 fade-in">Kleber Thiago Salviano Romanini</h1>
+            <p class="text-xl md:text-2xl mb-8 fade-in text-blue-200">Especialista em Suporte Técnico e Redes | Front-end Dev em formação</p>
+            <p class="text-lg mb-8 max-w-3xl mx-auto fade-in leading-relaxed">Profissional com mais de 7 anos de experiência em suporte técnico, redes e infraestrutura de TI, expandindo para desenvolvimento front-end</p>
             <div class="space-x-4 fade-in">
-                <a href="#projects" class="bg-white text-blue-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition duration-300">Ver Projetos</a>
-                <a href="#contact" class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-blue-600 transition duration-300">Contato</a>
+                <a href="#projects" class="inline-block bg-white text-blue-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition duration-300 shadow-lg">Ver Projetos</a>
+                <a href="#contact" class="inline-block border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-blue-600 transition duration-300">Contato</a>
             </div>
         </div>
     </section>
@@ -183,12 +253,12 @@
                         base sólida de infraestrutura com soluções web modernas. Focado em automação de suporte, Cloud e DevOps.
                     </p>
                     <div class="flex flex-wrap gap-3">
-                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Mikrotik</span>
-                        <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Suporte Técnico</span>
-                        <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm">Redes</span>
-                        <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm">HTML/CSS</span>
-                        <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm">MySQL</span>
-                        <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-sm">JavaScript</span>
+                        <span class="bg-blue-900 text-blue-300 px-3 py-1 rounded-full text-sm">Mikrotik</span>
+                        <span class="bg-green-900 text-green-300 px-3 py-1 rounded-full text-sm">Suporte Técnico</span>
+                        <span class="bg-purple-900 text-purple-300 px-3 py-1 rounded-full text-sm">Redes</span>
+                        <span class="bg-yellow-900 text-yellow-300 px-3 py-1 rounded-full text-sm">HTML/CSS</span>
+                        <span class="bg-red-900 text-red-300 px-3 py-1 rounded-full text-sm">MySQL</span>
+                        <span class="bg-indigo-900 text-indigo-300 px-3 py-1 rounded-full text-sm">JavaScript</span>
                     </div>
                 </div>
             </div>
@@ -289,7 +359,7 @@
     <!-- Projects Section -->
     <section id="projects" class="py-20 bg-gray-800">
         <div class="max-w-6xl mx-auto px-4">
-            <h2 class="text-4xl font-bold text-center mb-16 text-gray-100 fade-in">Projetos</h2>
+            <h2 class="text-4xl font-bold text-center mb-16 text-gray-100 fade-in">Projetos & Experiência</h2>
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <div class="card-hover dark-card rounded-lg shadow-lg overflow-hidden fade-in">
                     <div class="h-48 bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center">
@@ -305,7 +375,7 @@
                             <span class="bg-green-900 text-green-300 px-2 py-1 rounded text-xs">RouterOS</span>
                             <span class="bg-purple-900 text-purple-300 px-2 py-1 rounded text-xs">Redes Ópticas</span>
                         </div>
-                        <button class="text-blue-400 hover:text-blue-300 font-semibold">Ver Experiência →</button>
+                        <div class="text-blue-400 font-semibold">2019 - Presente</div>
                     </div>
                 </div>
 
@@ -323,7 +393,7 @@
                             <span class="bg-yellow-900 text-yellow-300 px-2 py-1 rounded text-xs">Atendimento</span>
                             <span class="bg-red-900 text-red-300 px-2 py-1 rounded text-xs">Consultoria</span>
                         </div>
-                        <button class="text-blue-400 hover:text-blue-300 font-semibold">Ver Experiência →</button>
+                        <div class="text-blue-400 font-semibold">2018 - 2019</div>
                     </div>
                 </div>
 
@@ -341,7 +411,7 @@
                             <span class="bg-green-900 text-green-300 px-2 py-1 rounded text-xs">JavaScript</span>
                             <span class="bg-orange-900 text-orange-300 px-2 py-1 rounded text-xs">Git</span>
                         </div>
-                        <button class="text-blue-400 hover:text-blue-300 font-semibold">Ver Projetos →</button>
+                        <div class="text-blue-400 font-semibold">2024 - Presente</div>
                     </div>
                 </div>
             </div>
@@ -357,15 +427,15 @@
                     <h3 class="text-2xl font-bold mb-6 text-gray-100">Vamos Conversar!</h3>
                     <p class="text-gray-300 mb-8 leading-relaxed">
                         Estou sempre aberto a novas oportunidades e projetos interessantes. 
-                        Se você tem uma ideia ou precisa de ajuda com desenvolvimento, não hesite em entrar em contato!
+                        Se você tem uma ideia ou precisa de ajuda com infraestrutura ou desenvolvimento, não hesite em entrar em contato!
                     </p>
                     <div class="space-y-4">
-                        <div class="flex items-center">
-                            <svg class="w-6 h-6 text-blue-400 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                        <div class="flex items-center group">
+                            <svg class="w-6 h-6 text-blue-400 mr-3 group-hover:text-blue-300 transition-colors" fill="currentColor" viewBox="0 0 20 20">
                                 <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
                                 <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
                             </svg>
-                            <span class="text-gray-300">thiagosk869@hotmail.com</span>
+                            <a href="mailto:thiagosk869@hotmail.com" class="text-gray-300 hover:text-blue-400 transition-colors">thiagosk869@hotmail.com</a>
                         </div>
                         <div class="flex items-center">
                             <svg class="w-6 h-6 text-blue-400 mr-3" fill="currentColor" viewBox="0 0 20 20">
@@ -373,36 +443,45 @@
                             </svg>
                             <span class="text-gray-300">Jacarezinho, PR</span>
                         </div>
-                        <div class="flex items-center">
-                            <svg class="w-6 h-6 text-blue-400 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                        <div class="flex items-center group">
+                            <svg class="w-6 h-6 text-blue-400 mr-3 group-hover:text-blue-300 transition-colors" fill="currentColor" viewBox="0 0 20 20">
                                 <path fill-rule="evenodd" d="M7 4a3 3 0 016 0v4a3 3 0 11-6 0V4zm4 10.93A7.001 7.001 0 0017 8a1 1 0 10-2 0A5 5 0 015 8a1 1 0 00-2 0 7.001 7.001 0 006 6.93V17H6a1 1 0 100 2h8a1 1 0 100-2h-3v-2.07z" clip-rule="evenodd"></path>
                             </svg>
-                            <span class="text-gray-300">(43) 99149-5520</span>
+                            <a href="tel:+5543991495520" class="text-gray-300 hover:text-blue-400 transition-colors">(43) 99149-5520</a>
                         </div>
-                        <div class="flex items-center">
-                            <svg class="w-6 h-6 text-blue-400 mr-3" fill="currentColor" viewBox="0 0 24 24">
+                        <div class="flex items-center group">
+                            <svg class="w-6 h-6 text-blue-400 mr-3 group-hover:text-blue-300 transition-colors" fill="currentColor" viewBox="0 0 24 24">
                                 <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
                             </svg>
-                            <span class="text-gray-300">linkedin.com/in/kleberthiago</span>
+                            <a href="https://linkedin.com/in/kleberthiago" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-blue-400 transition-colors">linkedin.com/in/kleberthiago</a>
                         </div>
                     </div>
                 </div>
                 <div class="fade-in">
                     <form id="contact-form" class="space-y-6">
                         <div>
-                            <label for="name" class="block text-sm font-medium text-gray-300 mb-2">Nome</label>
-                            <input type="text" id="name" name="name" required class="dark-input w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <label for="name" class="block text-sm font-medium text-gray-300 mb-2">Nome *</label>
+                            <input type="text" id="name" name="name" required class="dark-input w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Seu nome completo">
                         </div>
                         <div>
-                            <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Email</label>
-                            <input type="email" id="email" name="email" required class="dark-input w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Email *</label>
+                            <input type="email" id="email" name="email" required class="dark-input w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="seu.email@exemplo.com">
                         </div>
                         <div>
-                            <label for="message" class="block text-sm font-medium text-gray-300 mb-2">Mensagem</label>
-                            <textarea id="message" name="message" rows="5" required class="dark-input w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"></textarea>
+                            <label for="subject" class="block text-sm font-medium text-gray-300 mb-2">Assunto</label>
+                            <input type="text" id="subject" name="subject" class="dark-input w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Assunto da mensagem">
                         </div>
-                        <button type="submit" class="w-full bg-blue-600 text-white py-3 px-6 rounded-lg hover:bg-blue-700 transition duration-300 font-semibold">
-                            Enviar Mensagem
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-300 mb-2">Mensagem *</label>
+                            <textarea id="message" name="message" rows="5" required class="dark-input w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none" placeholder="Descreva seu projeto ou dúvida..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 text-white py-3 px-6 rounded-lg hover:bg-blue-700 transition duration-300 font-semibold shadow-lg hover:shadow-xl">
+                            <span class="flex items-center justify-center">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                                </svg>
+                                Enviar Mensagem
+                            </span>
                         </button>
                     </form>
                     <div id="form-message" class="mt-4 p-4 rounded-lg hidden"></div>
@@ -418,28 +497,52 @@
                 <h3 class="text-2xl font-bold mb-4">Kleber Thiago Salviano Romanini</h3>
                 <p class="text-gray-400 mb-6">Especialista em Suporte Técnico e Redes</p>
                 <div class="flex justify-center space-x-6 mb-8">
-                    <a href="#" class="text-gray-400 hover:text-blue-400 transition duration-300">
-                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                    <a href="mailto:thiagosk869@hotmail.com" class="text-gray-400 hover:text-blue-400 transition duration-300" title="Email">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                            <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
                         </svg>
                     </a>
-                    <a href="#" class="text-gray-400 hover:text-blue-400 transition duration-300">
+                    <a href="https://linkedin.com/in/kleberthiago" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-blue-400 transition duration-300" title="LinkedIn">
                         <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                             <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
                         </svg>
                     </a>
-                    <a href="#" class="text-gray-400 hover:text-blue-400 transition duration-300">
-                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                    <a href="tel:+5543991495520" class="text-gray-400 hover:text-blue-400 transition duration-300" title="Telefone">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M7 4a3 3 0 016 0v4a3 3 0 11-6 0V4zm4 10.93A7.001 7.001 0 0017 8a1 1 0 10-2 0A5 5 0 015 8a1 1 0 00-2 0 7.001 7.001 0 006 6.93V17H6a1 1 0 100 2h8a1 1 0 100-2h-3v-2.07z" clip-rule="evenodd"></path>
                         </svg>
                     </a>
                 </div>
-                <p class="text-gray-500">&copy; 2024 Kleber Thiago Salviano Romanini. Todos os direitos reservados.</p>
+                <div class="border-t border-gray-800 pt-8">
+                    <p class="text-gray-500 text-sm">&copy; 2024 Kleber Thiago Salviano Romanini. Todos os direitos reservados.</p>
+                    <p class="text-gray-600 text-xs mt-2">Desenvolvido com ❤️ e muito café ☕</p>
+                </div>
             </div>
         </div>
     </footer>
 
+    <!-- Back to top button -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-blue-600 text-white p-3 rounded-full shadow-lg hover:bg-blue-700 transition-all duration-300 opacity-0 invisible no-print">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+        </svg>
+    </button>
+
     <script>
+        // Performance optimization: Debounce function
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
         // CV Import functionality
         const cvModal = document.getElementById('cv-modal');
         const importCvBtn = document.getElementById('import-cv-btn');
@@ -459,23 +562,33 @@
             if (btn) {
                 btn.addEventListener('click', () => {
                     cvModal.classList.remove('hidden');
+                    document.body.style.overflow = 'hidden';
                 });
             }
         });
 
         // Close modal
+        function closeModalHandler() {
+            cvModal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            resetModal();
+        }
+
         [closeModal, cancelBtn].forEach(btn => {
-            btn.addEventListener('click', () => {
-                cvModal.classList.add('hidden');
-                resetModal();
-            });
+            btn.addEventListener('click', closeModalHandler);
         });
 
         // Close modal on backdrop click
         cvModal.addEventListener('click', (e) => {
             if (e.target === cvModal) {
-                cvModal.classList.add('hidden');
-                resetModal();
+                closeModalHandler();
+            }
+        });
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !cvModal.classList.contains('hidden')) {
+                closeModalHandler();
             }
         });
 
@@ -488,6 +601,7 @@
         pasteBtn.addEventListener('click', () => {
             pasteArea.classList.remove('hidden');
             processBtn.classList.remove('hidden');
+            cvText.focus();
         });
 
         // File upload handler
@@ -495,11 +609,8 @@
             const file = e.target.files[0];
             if (file) {
                 processBtn.classList.remove('hidden');
-                // For demo purposes, we'll simulate reading the file
                 const reader = new FileReader();
                 reader.onload = (e) => {
-                    // In a real implementation, you'd parse PDF/DOC files here
-                    // For now, we'll use sample data
                     processCVData(getSampleCVData());
                 };
                 reader.readAsText(file);
@@ -507,13 +618,13 @@
         });
 
         // Text area handler
-        cvText.addEventListener('input', () => {
+        cvText.addEventListener('input', debounce(() => {
             if (cvText.value.trim()) {
                 processBtn.classList.remove('hidden');
             } else {
                 processBtn.classList.add('hidden');
             }
-        });
+        }, 300));
 
         // Process button
         processBtn.addEventListener('click', () => {
@@ -521,7 +632,6 @@
             if (text) {
                 processCVData(parseCVText(text));
             } else {
-                // Use sample data for file upload demo
                 processCVData(getSampleCVData());
             }
         });
@@ -537,20 +647,14 @@
         function processCVData(data) {
             processing.classList.remove('hidden');
             
-            console.log('Processando dados do CV:', data);
-            
             setTimeout(() => {
                 updatePortfolio(data);
-                cvModal.classList.add('hidden');
-                resetModal();
-                
-                // Show success message
+                closeModalHandler();
                 showNotification('Currículo importado com sucesso! O site foi personalizado com suas informações.', 'success');
             }, 2000);
         }
 
         function parseCVText(text) {
-            // Simple CV parsing logic
             const lines = text.split('\n').filter(line => line.trim());
             const data = {
                 name: 'Seu Nome',
@@ -564,7 +668,7 @@
                 experience: []
             };
 
-            // Extract name (usually first line or after "Nome:")
+            // Extract name
             const nameMatch = text.match(/(?:Nome:?\s*)?([A-ZÁÊÇÕ][a-záêçõ]+(?:\s+[A-ZÁÊÇÕ][a-záêçõ]+)+)/i);
             if (nameMatch) data.name = nameMatch[1];
 
@@ -576,18 +680,17 @@
             const phoneMatch = text.match(/(?:\+55\s*)?(?:\(?\d{2}\)?\s*)?(?:9?\d{4}[-\s]?\d{4})/);
             if (phoneMatch) data.phone = phoneMatch[0];
 
-            // Extract skills (look for common skill keywords)
-            const skillKeywords = ['JavaScript', 'Python', 'React', 'Node.js', 'HTML', 'CSS', 'Java', 'C++', 'SQL', 'MongoDB', 'Git', 'Docker', 'AWS', 'Vue.js', 'Angular', 'PHP', 'Laravel', 'Django', 'Flask', 'Express'];
+            // Extract skills
+            const skillKeywords = ['JavaScript', 'Python', 'React', 'Node.js', 'HTML', 'CSS', 'Java', 'C++', 'SQL', 'MongoDB', 'Git', 'Docker', 'AWS', 'Vue.js', 'Angular', 'PHP', 'Laravel', 'Django', 'Flask', 'Express', 'Mikrotik', 'RouterOS', 'MySQL'];
             skillKeywords.forEach(skill => {
                 if (text.toLowerCase().includes(skill.toLowerCase())) {
                     data.skills.push({
                         name: skill,
-                        level: Math.floor(Math.random() * 30) + 70 // Random level between 70-100%
+                        level: Math.floor(Math.random() * 30) + 70
                     });
                 }
             });
 
-            // If no skills found, add some defaults
             if (data.skills.length === 0) {
                 data.skills = [
                     { name: 'JavaScript', level: 85 },
@@ -614,18 +717,6 @@
                     { name: 'CSS/Sass', level: 85 },
                     { name: 'Node.js', level: 70 },
                     { name: 'Git', level: 80 }
-                ],
-                projects: [
-                    {
-                        title: 'Dashboard Analytics',
-                        description: 'Dashboard interativo para análise de dados com gráficos em tempo real e filtros avançados.',
-                        technologies: ['React', 'D3.js', 'Node.js']
-                    },
-                    {
-                        title: 'App de Delivery',
-                        description: 'Aplicativo mobile-first para delivery de comida com geolocalização e pagamentos integrados.',
-                        technologies: ['React Native', 'Firebase', 'Stripe']
-                    }
                 ]
             };
         }
@@ -639,11 +730,10 @@
             const footerName = document.querySelector('footer h3');
             if (footerName) footerName.textContent = data.name;
             
-            // Update title in hero section (second paragraph)
+            // Update title
             const heroTitle = document.querySelector('section#home .text-xl.md\\:text-2xl');
             if (heroTitle) heroTitle.textContent = data.title;
             
-            // Update title in footer
             const footerTitle = document.querySelector('footer .text-gray-400');
             if (footerTitle) footerTitle.textContent = data.title;
             
@@ -652,17 +742,23 @@
             if (heroDesc) heroDesc.textContent = data.about;
             
             // Update contact info
-            const emailSpan = document.querySelector('#contact .space-y-4 .flex:nth-child(1) span:last-child');
-            if (emailSpan) emailSpan.textContent = data.email;
+            const emailLink = document.querySelector('#contact a[href^="mailto:"]');
+            if (emailLink) {
+                emailLink.textContent = data.email;
+                emailLink.href = `mailto:${data.email}`;
+            }
             
             const locationSpan = document.querySelector('#contact .space-y-4 .flex:nth-child(2) span:last-child');
             if (locationSpan) locationSpan.textContent = data.location;
             
-            const phoneSpan = document.querySelector('#contact .space-y-4 .flex:nth-child(3) span:last-child');
-            if (phoneSpan) phoneSpan.textContent = data.phone;
+            const phoneLink = document.querySelector('#contact a[href^="tel:"]');
+            if (phoneLink) {
+                phoneLink.textContent = data.phone;
+                phoneLink.href = `tel:${data.phone.replace(/\D/g, '')}`;
+            }
             
             // Update about section
-            const aboutParagraphs = document.querySelectorAll('#about .text-gray-600');
+            const aboutParagraphs = document.querySelectorAll('#about .text-gray-300');
             if (aboutParagraphs.length > 0) {
                 aboutParagraphs[0].textContent = data.about;
                 if (aboutParagraphs.length > 1) {
@@ -676,13 +772,6 @@
             
             // Update skills
             updateSkills(data.skills);
-            
-            // Update projects if provided
-            if (data.projects && data.projects.length > 0) {
-                updateProjects(data.projects);
-            }
-            
-            // Update skills tags in about section
             updateSkillTags(data.skills);
         }
 
@@ -692,13 +781,11 @@
             
             if (!frontendSkills || !backendSkills) return;
             
-            // Clear existing skills
             frontendSkills.innerHTML = '';
             backendSkills.innerHTML = '';
             
-            // Categorize skills
             const frontendKeywords = ['React', 'JavaScript', 'TypeScript', 'HTML', 'CSS', 'Sass', 'Vue', 'Angular', 'jQuery', 'Bootstrap', 'Tailwind'];
-            const backendKeywords = ['Node.js', 'Python', 'Java', 'PHP', 'MongoDB', 'SQL', 'Express', 'Django', 'Flask', 'Laravel', 'MySQL', 'PostgreSQL', 'Redis', 'Docker', 'AWS', 'Git'];
+            const backendKeywords = ['Node.js', 'Python', 'Java', 'PHP', 'MongoDB', 'SQL', 'Express', 'Django', 'Flask', 'Laravel', 'MySQL', 'PostgreSQL', 'Redis', 'Docker', 'AWS', 'Git', 'Mikrotik', 'RouterOS'];
             
             const frontendSkillsList = skills.filter(skill => 
                 frontendKeywords.some(keyword => skill.name.toLowerCase().includes(keyword.toLowerCase()))
@@ -707,12 +794,10 @@
                 backendKeywords.some(keyword => skill.name.toLowerCase().includes(keyword.toLowerCase()))
             );
             
-            // Add remaining skills to appropriate category
             const remainingSkills = skills.filter(skill => 
                 !frontendSkillsList.includes(skill) && !backendSkillsList.includes(skill)
             );
             
-            // Distribute remaining skills
             remainingSkills.forEach((skill, index) => {
                 if (index % 2 === 0) {
                     frontendSkillsList.push(skill);
@@ -721,7 +806,6 @@
                 }
             });
             
-            // Ensure we have at least some skills in each category
             if (frontendSkillsList.length === 0 && skills.length > 0) {
                 frontendSkillsList.push(skills[0]);
             }
@@ -729,7 +813,6 @@
                 backendSkillsList.push(skills[1]);
             }
             
-            // Create skill bars
             frontendSkillsList.forEach(skill => {
                 frontendSkills.appendChild(createSkillBar(skill.name, skill.level));
             });
@@ -738,7 +821,6 @@
                 backendSkills.appendChild(createSkillBar(skill.name, skill.level));
             });
             
-            // Trigger skill bar animations after a short delay
             setTimeout(() => {
                 const allSkillBars = document.querySelectorAll('.skill-bar[data-width]');
                 allSkillBars.forEach(bar => {
@@ -752,10 +834,10 @@
             const skillDiv = document.createElement('div');
             skillDiv.innerHTML = `
                 <div class="flex justify-between mb-2">
-                    <span class="text-gray-700">${name}</span>
-                    <span class="text-gray-700">${level}%</span>
+                    <span class="text-gray-300">${name}</span>
+                    <span class="text-gray-300">${level}%</span>
                 </div>
-                <div class="bg-gray-300 rounded-full h-3">
+                <div class="bg-gray-700 rounded-full h-3">
                     <div class="skill-bar bg-blue-600 h-3 rounded-full" style="width: 0%" data-width="${level}%"></div>
                 </div>
             `;
@@ -767,15 +849,14 @@
             if (skillTagsContainer && skills.length > 0) {
                 skillTagsContainer.innerHTML = '';
                 
-                // Take first 6 skills for tags
                 const topSkills = skills.slice(0, 6);
                 const colors = [
-                    'bg-blue-100 text-blue-800',
-                    'bg-green-100 text-green-800', 
-                    'bg-purple-100 text-purple-800',
-                    'bg-yellow-100 text-yellow-800',
-                    'bg-red-100 text-red-800',
-                    'bg-indigo-100 text-indigo-800'
+                    'bg-blue-900 text-blue-300',
+                    'bg-green-900 text-green-300', 
+                    'bg-purple-900 text-purple-300',
+                    'bg-yellow-900 text-yellow-300',
+                    'bg-red-900 text-red-300',
+                    'bg-indigo-900 text-indigo-300'
                 ];
                 
                 topSkills.forEach((skill, index) => {
@@ -787,46 +868,26 @@
             }
         }
 
-        function updateProjects(projects) {
-            const projectsGrid = document.querySelector('#projects .grid');
-            
-            // Keep first 3 projects, replace others
-            const existingProjects = projectsGrid.children;
-            const projectsToReplace = Math.min(projects.length, existingProjects.length);
-            
-            for (let i = 0; i < projectsToReplace; i++) {
-                const project = projects[i];
-                const projectCard = existingProjects[i];
-                
-                // Update project title
-                const title = projectCard.querySelector('h3');
-                if (title) title.textContent = project.title;
-                
-                // Update project description
-                const description = projectCard.querySelector('p');
-                if (description) description.textContent = project.description;
-                
-                // Update technologies
-                const techContainer = projectCard.querySelector('.flex.flex-wrap.gap-2');
-                if (techContainer && project.technologies) {
-                    techContainer.innerHTML = project.technologies.map(tech => 
-                        `<span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">${tech}</span>`
-                    ).join('');
-                }
-            }
-        }
-
         function showNotification(message, type = 'success') {
             const notification = document.createElement('div');
-            notification.className = `fixed top-20 right-4 z-50 p-4 rounded-lg shadow-lg max-w-sm ${
-                type === 'success' ? 'bg-green-500 text-white' : 'bg-red-500 text-white'
+            notification.className = `fixed top-20 right-4 z-50 p-4 rounded-lg shadow-lg max-w-sm transition-all duration-300 ${
+                type === 'success' ? 'bg-green-600 text-white' : 'bg-red-600 text-white'
             }`;
-            notification.textContent = message;
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                    </svg>
+                    <span>${message}</span>
+                </div>
+            `;
             
             document.body.appendChild(notification);
             
             setTimeout(() => {
-                notification.remove();
+                notification.style.opacity = '0';
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => notification.remove(), 300);
             }, 5000);
         }
 
@@ -844,13 +905,33 @@
                 e.preventDefault();
                 const target = document.querySelector(this.getAttribute('href'));
                 if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
+                    const offsetTop = target.offsetTop - 80; // Account for fixed navbar
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
                     });
-                    // Close mobile menu if open
                     mobileMenu.classList.add('hidden');
                 }
+            });
+        });
+
+        // Back to top button
+        const backToTopBtn = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', debounce(() => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.remove('opacity-0', 'invisible');
+                backToTopBtn.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopBtn.classList.add('opacity-0', 'invisible');
+                backToTopBtn.classList.remove('opacity-100', 'visible');
+            }
+        }, 100));
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
             });
         });
 
@@ -877,11 +958,11 @@
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     const skillBars = entry.target.querySelectorAll('.skill-bar');
-                    skillBars.forEach(bar => {
+                    skillBars.forEach((bar, index) => {
                         const width = bar.getAttribute('data-width');
                         setTimeout(() => {
                             bar.style.width = width;
-                        }, 200);
+                        }, index * 200);
                     });
                 }
             });
@@ -899,24 +980,35 @@
         contactForm.addEventListener('submit', function(e) {
             e.preventDefault();
             
-            // Get form data
             const formData = new FormData(contactForm);
             const name = formData.get('name');
             const email = formData.get('email');
+            const subject = formData.get('subject');
             const message = formData.get('message');
 
-            // Simulate form submission
-            formMessage.className = 'mt-4 p-4 rounded-lg bg-green-100 text-green-800';
-            formMessage.textContent = `Obrigado, ${name}! Sua mensagem foi enviada com sucesso. Entrarei em contato em breve.`;
+            // Create mailto link with form data
+            const mailtoLink = `mailto:thiagosk869@hotmail.com?subject=${encodeURIComponent(subject || 'Contato via Portfólio')}&body=${encodeURIComponent(`Nome: ${name}\nEmail: ${email}\n\nMensagem:\n${message}`)}`;
+            
+            // Open email client
+            window.open(mailtoLink, '_blank');
+
+            // Show success message
+            formMessage.className = 'mt-4 p-4 rounded-lg bg-green-600 text-white';
+            formMessage.innerHTML = `
+                <div class="flex items-center">
+                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                    </svg>
+                    <span>Obrigado, ${name}! Seu cliente de email foi aberto com a mensagem preenchida.</span>
+                </div>
+            `;
             formMessage.classList.remove('hidden');
 
-            // Reset form
             contactForm.reset();
 
-            // Hide message after 5 seconds
             setTimeout(() => {
                 formMessage.classList.add('hidden');
-            }, 5000);
+            }, 8000);
         });
 
         // Initialize fade-in animations for elements already in view
@@ -928,6 +1020,73 @@
                 }
             });
         }, 100);
+
+        // Lazy loading for better performance
+        if ('IntersectionObserver' in window) {
+            const lazyImages = document.querySelectorAll('img[data-src]');
+            const imageObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.dataset.src;
+                        img.classList.remove('lazy');
+                        imageObserver.unobserve(img);
+                    }
+                });
+            });
+
+            lazyImages.forEach(img => imageObserver.observe(img));
+        }
+
+        // Service Worker registration for PWA capabilities (optional)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                // Uncomment the line below if you create a service worker file
+                // navigator.serviceWorker.register('/sw.js');
+            });
+        }
+
+        // Analytics tracking (replace with your analytics code)
+        function trackEvent(eventName, properties = {}) {
+            // Example: Google Analytics 4
+            // gtag('event', eventName, properties);
+            
+            // Example: Custom analytics
+            console.log('Event tracked:', eventName, properties);
+        }
+
+        // Track important interactions
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', () => {
+                trackEvent('navigation_click', {
+                    section: link.getAttribute('href').substring(1)
+                });
+            });
+        });
+
+        contactForm.addEventListener('submit', () => {
+            trackEvent('contact_form_submit');
+        });
+
+        // Error handling
+        window.addEventListener('error', (e) => {
+            console.error('JavaScript error:', e.error);
+            // You could send this to an error tracking service
+        });
+
+        // Performance monitoring
+        window.addEventListener('load', () => {
+            if ('performance' in window) {
+                const loadTime = performance.timing.loadEventEnd - performance.timing.navigationStart;
+                console.log('Page load time:', loadTime + 'ms');
+                
+                // Track performance metrics
+                trackEvent('page_performance', {
+                    load_time: loadTime,
+                    dom_content_loaded: performance.timing.domContentLoadedEventEnd - performance.timing.navigationStart
+                });
+            }
+        });
     </script>
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98b04d9a12b3ffb4',t:'MTc1OTg3MDU2NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98b05f8b15610101',t:'MTc1OTg3MTMwMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
